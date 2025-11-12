@@ -1,0 +1,364 @@
+/* 80년대 CRT 컴퓨터 테마 설정 */
+@import "tailwindcss";
+
+@theme {
+  /* ===========================================
+     CRT 전용 컬러 팔레트 재정의
+     =========================================== */
+  
+  /* 기본 컬러 전체 재설정 */
+  --color-*: initial;
+  
+  /* Primary CRT 컬러 */
+  --color-terminal: oklch(0.72 0.15 135); /* 메인 녹색 */
+  --color-terminal-bright: oklch(0.85 0.18 135); /* 밝은 녹색 */
+  --color-terminal-dim: oklch(0.45 0.12 135); /* 어두운 녹색 */
+  --color-terminal-glow: oklch(0.72 0.15 135 / 0.5); /* 글로우 효과 */
+  
+  /* Accent 컬러 */
+  --color-amber: oklch(0.82 0.19 84); /* 경고/강조 */
+  --color-amber-bright: oklch(0.92 0.22 84); /* 밝은 앰버 */
+  --color-amber-dim: oklch(0.65 0.15 84); /* 어두운 앰버 */
+  
+  --color-cyan: oklch(0.78 0.15 210); /* 보조 강조 */
+  --color-cyan-bright: oklch(0.88 0.18 210); /* 밝은 시안 */
+  --color-cyan-dim: oklch(0.58 0.12 210); /* 어두운 시안 */
+  
+  --color-red: oklch(0.64 0.24 25); /* 에러/위험 */
+  --color-red-bright: oklch(0.74 0.27 25); /* 밝은 빨강 */
+  --color-red-dim: oklch(0.48 0.18 25); /* 어두운 빨강 */
+  
+  /* 기본 컬러 */
+  --color-black: oklch(0.0 0 0); /* 순수 검정 */
+  --color-white: oklch(1.0 0 0); /* 순수 흰색 */
+  --color-gray-900: oklch(0.15 0.01 240); /* 진한 회색 */
+  --color-gray-800: oklch(0.25 0.01 240); /* 회색 */
+  --color-gray-700: oklch(0.35 0.01 240); /* 중간 회색 */
+  --color-gray-600: oklch(0.45 0.01 240); /* 밝은 회색 */
+  
+  /* ===========================================
+     CRT 전용 폰트 설정
+     =========================================== */
+  
+  --font-*: initial;
+  
+  /* 모노스페이스 폰트 (주력 사용) */
+  --font-mono: "Courier New", "Monaco", "Menlo", "Consolas", "Liberation Mono", monospace;
+  
+  /* 디스플레이 폰트 (큰 제목용) */
+  --font-display: "Orbitron", "Courier New", monospace;
+  
+  /* 시스템 폰트 (필요시 사용) */
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
+  
+  /* ===========================================
+     CRT 전용 텍스트 크기 설정
+     =========================================== */
+  
+  --text-*: initial;
+  
+  /* 기본 텍스트 크기 (약간 큰 편으로 설정) */
+  --text-xs: 0.75rem; /* 12px */
+  --text-xs--line-height: 1.4;
+  
+  --text-sm: 0.875rem; /* 14px */
+  --text-sm--line-height: 1.45;
+  
+  --text-base: 1rem; /* 16px - 기본 */
+  --text-base--line-height: 1.5;
+  
+  --text-lg: 1.125rem; /* 18px */
+  --text-lg--line-height: 1.55;
+  
+  --text-xl: 1.25rem; /* 20px */
+  --text-xl--line-height: 1.6;
+  
+  --text-2xl: 1.5rem; /* 24px */
+  --text-2xl--line-height: 1.3;
+  
+  --text-3xl: 1.875rem; /* 30px */
+  --text-3xl--line-height: 1.25;
+  
+  --text-4xl: 2.25rem; /* 36px */
+  --text-4xl--line-height: 1.2;
+  
+  --text-5xl: 3rem; /* 48px */
+  --text-5xl--line-height: 1.1;
+  
+  --text-6xl: 3.75rem; /* 60px */
+  --text-6xl--line-height: 1;
+  
+  /* ===========================================
+     CRT 전용 간격 설정
+     =========================================== */
+  
+  --spacing-*: initial;
+  
+  /* 4px 기본 단위 */
+  --spacing-0: 0;
+  --spacing-px: 1px;
+  --spacing-0_5: 0.125rem; /* 2px */
+  --spacing-1: 0.25rem; /* 4px */
+  --spacing-1_5: 0.375rem; /* 6px */
+  --spacing-2: 0.5rem; /* 8px */
+  --spacing-2_5: 0.625rem; /* 10px */
+  --spacing-3: 0.75rem; /* 12px */
+  --spacing-3_5: 0.875rem; /* 14px */
+  --spacing-4: 1rem; /* 16px */
+  --spacing-5: 1.25rem; /* 20px */
+  --spacing-6: 1.5rem; /* 24px */
+  --spacing-7: 1.75rem; /* 28px */
+  --spacing-8: 2rem; /* 32px */
+  --spacing-9: 2.25rem; /* 36px */
+  --spacing-10: 2.5rem; /* 40px */
+  --spacing-12: 3rem; /* 48px */
+  --spacing-16: 4rem; /* 64px */
+  --spacing-20: 5rem; /* 80px */
+  --spacing-24: 6rem; /* 96px */
+  --spacing-32: 8rem; /* 128px */
+  --spacing-40: 10rem; /* 160px */
+  --spacing-48: 12rem; /* 192px */
+  --spacing-56: 14rem; /* 224px */
+  --spacing-64: 16rem; /* 256px */
+  
+  /* ===========================================
+     CRT 전용 그림자 효과
+     =========================================== */
+  
+  --shadow-*: initial;
+  
+  /* 터미널 글로우 효과 */
+  --shadow-terminal-sm: 0 0 5px oklch(0.72 0.15 135 / 0.3);
+  --shadow-terminal-md: 0 0 10px oklch(0.72 0.15 135 / 0.4);
+  --shadow-terminal-lg: 0 0 15px oklch(0.72 0.15 135 / 0.5);
+  --shadow-terminal-xl: 0 0 25px oklch(0.72 0.15 135 / 0.6);
+  
+  /* 앰버 글로우 효과 */
+  --shadow-amber-sm: 0 0 5px oklch(0.82 0.19 84 / 0.3);
+  --shadow-amber-md: 0 0 10px oklch(0.82 0.19 84 / 0.4);
+  --shadow-amber-lg: 0 0 15px oklch(0.82 0.19 84 / 0.5);
+  
+  /* 시안 글로우 효과 */
+  --shadow-cyan-sm: 0 0 5px oklch(0.78 0.15 210 / 0.3);
+  --shadow-cyan-md: 0 0 10px oklch(0.78 0.15 210 / 0.4);
+  --shadow-cyan-lg: 0 0 15px oklch(0.78 0.15 210 / 0.5);
+  
+  /* 인셋 글로우 (화면 안쪽 효과) */
+  --inset-shadow-terminal: inset 0 0 20px oklch(0.72 0.15 135 / 0.1);
+  --inset-shadow-terminal-strong: inset 0 0 40px oklch(0.72 0.15 135 / 0.2);
+  
+  /* ===========================================
+     CRT 전용 애니메이션
+     =========================================== */
+  
+  --animate-*: initial;
+  
+  /* 깜빡임 효과 */
+  --animate-blink: blink 1s step-end infinite;
+  --animate-blink-fast: blink 0.5s step-end infinite;
+  --animate-blink-slow: blink 2s step-end infinite;
+  
+  /* 펄스 효과 */
+  --animate-pulse-terminal: pulse-terminal 2s ease-in-out infinite;
+  --animate-pulse-amber: pulse-amber 1.5s ease-in-out infinite;
+  
+  /* 글리치 효과 */
+  --animate-glitch: glitch 0.3s ease-in-out infinite;
+  --animate-scan: scanline 2s linear infinite;
+  
+  /* 타이핑 효과 */
+  --animate-typing: typing 3s steps(40, end);
+  
+  /* 키프레임 정의 */
+  @keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+  }
+  
+  @keyframes pulse-terminal {
+    0%, 100% { 
+      opacity: 1; 
+      box-shadow: 0 0 5px oklch(0.72 0.15 135 / 0.3);
+    }
+    50% { 
+      opacity: 0.7; 
+      box-shadow: 0 0 15px oklch(0.72 0.15 135 / 0.6);
+    }
+  }
+  
+  @keyframes pulse-amber {
+    0%, 100% { 
+      opacity: 1; 
+      box-shadow: 0 0 5px oklch(0.82 0.19 84 / 0.3);
+    }
+    50% { 
+      opacity: 0.8; 
+      box-shadow: 0 0 15px oklch(0.82 0.19 84 / 0.6);
+    }
+  }
+  
+  @keyframes glitch {
+    0% { transform: translate(0); }
+    20% { transform: translate(-2px, 2px); }
+    40% { transform: translate(-2px, -2px); }
+    60% { transform: translate(2px, 2px); }
+    80% { transform: translate(2px, -2px); }
+    100% { transform: translate(0); }
+  }
+  
+  @keyframes scanline {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100vh); }
+  }
+  
+  @keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+  
+  /* ===========================================
+     반응형 브레이크포인트 (기본 유지)
+     =========================================== */
+  
+  --breakpoint-sm: 40rem; /* 640px */
+  --breakpoint-md: 48rem; /* 768px */
+  --breakpoint-lg: 64rem; /* 1024px */
+  --breakpoint-xl: 80rem; /* 1280px */
+  --breakpoint-2xl: 96rem; /* 1536px */
+  
+  /* CRT 전용 브레이크포인트 추가 */
+  --breakpoint-terminal: 120rem; /* 1920px - 대형 CRT 모니터 */
+  
+  /* ===========================================
+     기타 CRT 전용 설정
+     =========================================== */
+  
+  /* 둥근 모서리 (최소한으로 사용) */
+  --radius-*: initial;
+  --radius-none: 0;
+  --radius-sm: 0.125rem; /* 2px */
+  --radius-md: 0.25rem; /* 4px */
+  --radius-lg: 0.375rem; /* 6px */
+  
+  /* 블러 효과 */
+  --blur-*: initial;
+  --blur-terminal: 1px; /* 미세한 블러 */
+  --blur-crt: 0.5px; /* CRT 화면 효과 */
+  
+  /* 투명도 레벨 */
+  --opacity-terminal-dim: 0.3;
+  --opacity-terminal-medium: 0.6;
+  --opacity-terminal-bright: 0.9;
+}
+
+/* ===========================================
+   CRT 전용 유틸리티 클래스 확장
+   =========================================== */
+
+@layer utilities {
+  /* CRT 화면 효과 */
+  .crt-screen {
+    background: radial-gradient(ellipse at center, #001a00 0%, #000000 70%);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .crt-screen::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+      transparent 0%,
+      rgba(0, 255, 0, 0.03) 50%,
+      transparent 100%
+    );
+    pointer-events: none;
+  }
+  
+  /* CRT 노이즈 효과 */
+  .crt-noise {
+    position: relative;
+  }
+  
+  .crt-noise::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.02'/%3E%3C/svg%3E");
+    opacity: 0.1;
+    pointer-events: none;
+    animation: noise 0.2s infinite;
+  }
+  
+  @keyframes noise {
+    0% { transform: translate(0); }
+    10% { transform: translate(-5%, -5%); }
+    20% { transform: translate(-10%, 5%); }
+    30% { transform: translate(5%, -10%); }
+    40% { transform: translate(-5%, 15%); }
+    50% { transform: translate(-10%, 5%); }
+    60% { transform: translate(15%, 0%); }
+    70% { transform: translate(0%, 5%); }
+    80% { transform: translate(-15%, 0%); }
+    90% { transform: translate(10%, 5%); }
+    100% { transform: translate(5%, 0%); }
+  }
+  
+  /* 터미널 텍스트 효과 */
+  .terminal-text {
+    font-family: var(--font-mono);
+    color: var(--color-terminal);
+    text-shadow: 0 0 5px currentColor;
+    letter-spacing: 0.05em;
+  }
+  
+  /* 타이핑 효과 */
+  .typing-effect {
+    overflow: hidden;
+    border-right: 2px solid var(--color-terminal);
+    white-space: nowrap;
+    animation: typing 3s steps(40, end), blink 1s step-end infinite;
+  }
+  
+  /* CRT 글로우 버튼 */
+  .crt-button {
+    background: transparent;
+    border: 1px solid var(--color-terminal);
+    color: var(--color-terminal);
+    padding: 0.5rem 1rem;
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 5px var(--color-terminal-glow);
+  }
+  
+  .crt-button:hover {
+    background: var(--color-terminal-glow);
+    color: var(--color-black);
+    box-shadow: 0 0 15px var(--color-terminal);
+  }
+  
+  /* 스캔라인 효과 */
+  .scanline {
+    position: relative;
+  }
+  
+  .scanline::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--color-terminal);
+    opacity: 0.3;
+    animation: scanline 2s linear infinite;
+    pointer-events: none;
+  }
+}
